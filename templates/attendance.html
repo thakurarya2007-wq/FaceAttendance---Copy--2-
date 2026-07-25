@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>Attendance Records</title>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="{{ url_for('static',filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="dashboard">
+
+<h1>📋 Attendance Records</h1>
+
+<input
+type="text"
+id="search"
+placeholder="🔍 Search Student">
+
+<table id="attendanceTable">
+
+<thead>
+
+<tr>
+
+<th>Name</th>
+
+<th>Roll Number</th>
+
+<th>Date</th>
+
+<th>Time</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+</tbody>
+
+</table>
+
+<br>
+
+<button onclick="window.location.href='/'">
+
+🏠 Dashboard
+
+</button>
+
+</div>
+
+<script src="{{ url_for('static',filename='attendance.js') }}"></script>
+
+</body>
+
+</html>

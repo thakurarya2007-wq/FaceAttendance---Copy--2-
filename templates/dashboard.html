@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Face Attendance Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js">
+
+async function loadLeaderboard(){
+ const response=await fetch('/top_students');
+ const data=await response.json();
+ let out='';
+ data.forEach((s,i)=>{
+  let medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1)+'.';
+  out+=`<div style="display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid rgba(255,255,255,.1);"><span>${medal} ${s.name}</span><strong>${s.attendance}%</strong></div>`;
+ });
+ document.getElementById('leaderboard').innerHTML=out;
+ const a=await fetch('/dashboard_analytics');
+ const d=await a.json();
+ document.getElementById('goalBar').value=d.percentage;
+ document.getElementById('goalText').textContent=d.percentage+'%';
+}
+loadLeaderboard();
+setInterval(loadLeaderboard,10000);
+
+
+
+async function loadActivity(){
+ const r=await fetch('/recent_activity');
+ const data=await r.json();
+ const box=document.getElementById('activityList');
+ if(!data.length){box.innerHTML='<p>No activity today.</p>';return;}
+ box.innerHTML=data.map(x=>`<div style="padding:10px;border-bottom:1px solid #ddd;">✅ <b>${x.name}</b> (${x.roll})<br><small>${x.time}</small></div>`).join('');
+}
+loadActivity();
+setInterval(loadActivity,5000);
+
+</script>
+</head>
+
+<body>
+<div class="bg-blur bg1"></div><div class="bg-blur bg2"></div>
+
+<div class="dashboard">
+
+    
+<header class="topbar">
+<div class="brand">
+<div class="logo">🎓</div>
+<div>
+<h2>AI Face Attendance</h2>
+<small>Administrator Dashboard</small>
+</div>
+</div>
+
+<div class="top-actions">
+<div id="liveDate"></div>
+<div id="clock"></div>
+<div class="notify">🔔</div>
+<div class="avatar">A</div>
+<button id="themeToggle">🌙</button>
+</div>
+</header>
+
+<div class="status-strip">
+<div class="status-badge online">🟢 Camera Online</div>
+<div class="status-badge active">🤖 AI Model Active</div>
+<div class="status-badge server">🖥 Server Running</div>
+</div>
+
+
+
+    <div class="cards">
+
+        <div class="card stat-card students-card">
+            <h2>👨‍🎓 Total Students</h2>
+            <h3 id="students">0</h3>
+        </div>
+
+        <div class="card stat-card present-card">
+            <h2>✅ Present Today</h2>
+            <h3 id="present">0</h3>
+        </div>
+
+        <div class="card stat-card date-card">
+            <h2>📅 Today's Date</h2>
+            <h3 id="today">--</h3>
+        </div>
+
+    </div>
+
+    <div class="action-grid">
+<a class="action-card" href="/register">👤<span>Register Student</span></a>
+<a class="action-card" href="/recognize_page">🤖<span>Face Recognition</span></a>
+<a class="action-card" href="/attendance">📋<span>Attendance</span></a>
+<a class="action-card" href="/students">👨‍🎓<span>Students</span></a>
+<a class="action-card" href="#" onclick="trainModel();return false;">🧠<span>Train Model</span></a>
+</div>
+<div><canvas id="pieChart"></canvas></div>
+<div style="grid-column:1/-1"><canvas id="barChart"></canvas></div>
+</div>
+</div>
+
+
+<div class="glass-card" style="margin-top:20px;">
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:20px;">
+<div>
+<h2>🏆 Top 5 Students</h2>
+<div id="leaderboard">Loading...</div>
+</div>
+<div>
+<h2>🎯 Attendance Goal</h2>
+<progress id="goalBar" value="0" max="100" style="width:100%;height:30px;"></progress>
+<h1 id="goalText">0%</h1>
+</div>
+</div>
+</div>
+
+
+
+<div class="glass-card" style="margin-top:20px">
+<h2>🔔 Recent Activity</h2>
+<div id="activityList">Loading...</div>
+</div>
+
+<div class="glass-card">
+
+
+        
+<div class="glass-card" style="margin-top:20px">
+<h2>🟢 System Status</h2>
+<div id="systemStatus">Loading...</div>
+</div>
+
+<h2 style="text-align:center;">📢 Welcome</h2>
+
+        <p style="text-align:center;font-size:18px;line-height:1.8;">
+
+            Welcome to the AI Face Attendance Management System.
+
+            <br><br>
+
+            Use the dashboard to register students, recognize faces,
+            manage attendance, and view all registered students.
+
+        </p>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='dashboard.js') }}">
+
+async function loadLeaderboard(){
+ const response=await fetch('/top_students');
+ const data=await response.json();
+ let out='';
+ data.forEach((s,i)=>{
+  let medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1)+'.';
+  out+=`<div style="display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid rgba(255,255,255,.1);"><span>${medal} ${s.name}</span><strong>${s.attendance}%</strong></div>`;
+ });
+ document.getElementById('leaderboard').innerHTML=out;
+ const a=await fetch('/dashboard_analytics');
+ const d=await a.json();
+ document.getElementById('goalBar').value=d.percentage;
+ document.getElementById('goalText').textContent=d.percentage+'%';
+}
+loadLeaderboard();
+setInterval(loadLeaderboard,10000);
+
+</script>
+
+
+<script>
+let lineChart,pieChart,barChart,monthlyChart,growthChart;
+async function loadAnalytics(){
+ const r=await fetch('/dashboard_analytics');
+ const d=await r.json();
+ const labels=d.weekly.map(x=>x.date);
+ const vals=d.weekly.map(x=>x.present);
+ if(lineChart){lineChart.destroy();pieChart.destroy();barChart.destroy();if(monthlyChart)monthlyChart.destroy();if(growthChart)growthChart.destroy();}
+ lineChart=new Chart(document.getElementById('lineChart'),{type:'line',data:{labels:labels,datasets:[{label:'Present',data:vals}]},options:{responsive:true}});
+ pieChart=new Chart(document.getElementById('pieChart'),{type:'pie',data:{labels:['Present','Absent'],datasets:[{data:[d.present,d.absent]}]}});
+ barChart=new Chart(document.getElementById('barChart'),{type:'bar',data:{labels:labels,datasets:[{label:'Attendance',data:vals}]},options:{responsive:true}});
+ const mLabels=d.monthly.map(x=>x.date);
+ const mVals=d.monthly.map(x=>x.present);
+ monthlyChart=new Chart(document.getElementById('monthlyChart'),{
+   type:'line',
+   data:{labels:mLabels,datasets:[{label:'30-Day Attendance',data:mVals}]},
+   options:{responsive:true}
+ });
+ const gLabels=d.growth.map(x=>x.date);
+ const gVals=d.growth.map(x=>x.students);
+ growthChart=new Chart(document.getElementById('growthChart'),{
+   type:'bar',
+   data:{labels:gLabels,datasets:[{label:'Student Growth',data:gVals}]},
+   options:{responsive:true}
+ });
+
+}
+loadAnalytics();
+setInterval(loadAnalytics,10000);
+
+
+async function loadLeaderboard(){
+ const response=await fetch('/top_students');
+ const data=await response.json();
+ let out='';
+ data.forEach((s,i)=>{
+  let medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1)+'.';
+  out+=`<div style="display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid rgba(255,255,255,.1);"><span>${medal} ${s.name}</span><strong>${s.attendance}%</strong></div>`;
+ });
+ document.getElementById('leaderboard').innerHTML=out;
+ const a=await fetch('/dashboard_analytics');
+ const d=await a.json();
+ document.getElementById('goalBar').value=d.percentage;
+ document.getElementById('goalText').textContent=d.percentage+'%';
+}
+loadLeaderboard();
+setInterval(loadLeaderboard,10000);
+
+
+async function loadSystemStatus(){
+ const r=await fetch('/system_status');
+ const d=await r.json();
+ document.getElementById('systemStatus').innerHTML=`
+ <p>📷 Camera: <b>${d.camera}</b></p>
+ <p>🤖 Model: <b>${d.model}</b></p>
+ <p>👨‍🎓 Students: <b>${d.students}</b></p>
+ <p>✅ Present Today: <b>${d.present}</b></p>
+ <p>🖥 Server: <b>${d.server}</b></p>
+ <p>🕒 Updated: <b>${d.last_updated}</b></p>`;
+}
+loadSystemStatus();
+setInterval(loadSystemStatus,5000);
+
+</script>
+
+
+<style>
+body{transition:background .3s,color .3s;}
+body.dark{background:#121212;color:#f5f5f5;}
+body.dark .card, body.dark .glass-card{background:#1f1f1f !important;color:#fff;}
+body.dark button{background:#2d6cdf;color:#fff;}
+</style>
+<script>
+(function(){
+ const btn=document.getElementById('themeToggle');
+ function apply(){
+   const dark=localStorage.getItem('theme')==='dark';
+   document.body.classList.toggle('dark',dark);
+   btn.textContent=dark?'☀️ Light Mode':'🌙 Dark Mode';
+ }
+ btn.addEventListener('click',()=>{
+   localStorage.setItem('theme',
+      localStorage.getItem('theme')==='dark'?'light':'dark');
+   apply();
+ });
+ apply();
+})();
+</script>
+
+
+<script>
+function animateValue(id,end,duration=1200){
+ const el=document.getElementById(id);
+ let start=0;
+ const step=Math.max(1,Math.ceil(end/(duration/16)));
+ const t=setInterval(()=>{
+   start+=step;
+   if(start>=end){start=end;clearInterval(t);}
+   el.textContent=start;
+ },16);
+}
+async function animateStats(){
+ const r=await fetch('/dashboard_stats');
+ const d=await r.json();
+ animateValue('students',d.students);
+ animateValue('present',d.present);
+ document.getElementById('today').textContent=d.today;
+}
+setTimeout(animateStats,500);
+</script>
+
+
+<script>
+Chart.defaults.animation={duration:1400,easing:'easeOutQuart'};
+Chart.defaults.plugins.legend.labels={usePointStyle:true,padding:20,font:{size:13,weight:'bold'}};
+
+async function loadAnalyticsPremium(){
+ const r=await fetch('/dashboard_analytics');
+ const d=await r.json();
+
+ const lineCtx=document.getElementById('lineChart').getContext('2d');
+ const grad=lineCtx.createLinearGradient(0,0,0,350);
+ grad.addColorStop(0,'rgba(37,99,235,.85)');
+ grad.addColorStop(1,'rgba(37,99,235,.05)');
+
+ if(window.lineChart) lineChart.destroy();
+ if(window.pieChart) pieChart.destroy();
+ if(window.barChart) barChart.destroy();
+
+ lineChart=new Chart(lineCtx,{
+  type:'line',
+  data:{labels:d.weekly.map(x=>x.date),
+  datasets:[{label:'Attendance',data:d.weekly.map(x=>x.present),
+  fill:true,backgroundColor:grad,borderColor:'#2563eb',
+  tension:.45,pointRadius:5}]},
+  options:{responsive:true,plugins:{legend:{position:'top'}}}
+ });
+
+ pieChart=new Chart(document.getElementById('pieChart'),{
+  type:'doughnut',
+  data:{labels:['Present','Absent'],
+  datasets:[{data:[d.present,d.absent]}]},
+  options:{cutout:'65%'}
+ });
+
+ barChart=new Chart(document.getElementById('barChart'),{
+  type:'bar',
+  data:{labels:d.weekly.map(x=>x.date),
+  datasets:[{label:'Present',data:d.weekly.map(x=>x.present),borderRadius:12}]},
+  options:{responsive:true}
+ });
+}
+loadAnalyticsPremium();
+setInterval(loadAnalyticsPremium,10000);
+</script>
+
+
+<script>
+function updateHeaderClock(){
+ const now=new Date();
+ document.getElementById('clock').textContent=now.toLocaleTimeString();
+ document.getElementById('liveDate').textContent=now.toDateString();
+}
+updateHeaderClock();
+setInterval(updateHeaderClock,1000);
+</script>
+
+
+<script>
+document.querySelectorAll('.action-card,.card,.glass-card').forEach(el=>{
+ el.addEventListener('click',function(e){
+   const r=document.createElement('span');
+   r.className='ripple';
+   r.style.left=(e.offsetX-10)+'px';
+   r.style.top=(e.offsetY-10)+'px';
+   this.appendChild(r);
+   setTimeout(()=>r.remove(),600);
+ });
+});
+const io=new IntersectionObserver(entries=>{
+ entries.forEach(en=>{
+   if(en.isIntersecting){en.target.classList.add('visible');}
+ });
+},{threshold:.15});
+document.querySelectorAll('.glass-card,.card,.action-card').forEach(el=>io.observe(el));
+</script>
+
+
+<div id="trainingModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999;align-items:center;justify-content:center;">
+  <div style="background:white;padding:30px 40px;border-radius:16px;text-align:center;min-width:320px;">
+    <div style="font-size:48px">🧠</div>
+    <h2>Training AI Model...</h2>
+    <p>Please wait while the face model is being trained.</p>
+  </div>
+</div>
+
+<script>
+async function trainModel(){
+ const modal=document.getElementById('trainingModal');
+ modal.style.display='flex';
+ try{
+   const r=await fetch('/train');
+   const d=await r.json();
+   modal.style.display='none';
+   alert(d.message || 'Training completed.');
+   if(d.success){location.reload();}
+ }catch(e){
+   modal.style.display='none';
+   alert('Training failed.');
+ }
+}
+</script>
+
+</body>
+
+</html>

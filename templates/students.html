@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🎓 Student Management</h1>
+
+        <input
+            type="text"
+            id="search"
+            class="search-box"
+            placeholder="Search by Name or Roll Number..."
+            onkeyup="searchStudents()">
+
+        <div id="studentsContainer" class="students-grid"></div>
+
+        <br>
+
+        <button class="back-btn"
+                onclick="window.location.href='/'">
+
+            ⬅ Back to Dashboard
+
+        </button>
+
+    </div>
+
+    <!-- ==========================================
+         Edit Student Modal
+    ========================================== -->
+
+    <div id="editModal" class="modal">
+
+        <div class="modal-content">
+
+            <span class="close"
+                  onclick="closeEditModal()">
+
+                &times;
+
+            </span>
+
+            <h2>Edit Student</h2>
+
+            <input
+                type="text"
+                id="editName"
+                placeholder="Student Name">
+
+            <input
+                type="text"
+                id="editRoll"
+                placeholder="Roll Number">
+
+            <input
+                type="hidden"
+                id="oldRoll">
+
+            <button
+                class="save-btn"
+                onclick="saveStudent()">
+
+                💾 Save Changes
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='students.js') }}"></script>
+
+</body>
+
+</html>

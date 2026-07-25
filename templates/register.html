@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Face Attendance System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="glass-card">
+
+    <div class="header">
+
+        <h1>🎓 AI Face Attendance</h1>
+
+        <p>Smart Attendance Management System</p>
+
+    </div>
+
+    <div class="camera-box">
+
+        <video id="video" autoplay playsinline></video>
+
+        <canvas id="canvas" style="display:none;"></canvas>
+
+    </div>
+
+    <div class="form">
+
+        <input
+            type="text"
+            id="name"
+            placeholder="👤 Student Name"
+        >
+
+        <input
+            type="text"
+            id="roll"
+            placeholder="🆔 Roll Number"
+        >
+
+        <button id="captureBtn">
+
+            📷 Capture Face
+
+        </button>
+
+    </div>
+
+    <div class="progress-container">
+
+        <div class="progress-bar">
+
+            <div id="progressFill"></div>
+
+        </div>
+
+        <span id="progressText">
+
+            0 / 30 Images
+
+        </span>
+
+    </div>
+
+    <div id="result">
+
+        Ready to Register
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='camera.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Face Recognition</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="glass-card">
+
+    <div class="header">
+
+        <h1>🤖 AI Face Recognition</h1>
+
+        <p>Attendance Verification System</p>
+
+    </div>
+
+    <div class="camera-box">
+
+        <video id="video"
+               autoplay
+               playsinline></video>
+
+        <canvas id="canvas"
+                style="display:none;"></canvas>
+
+    </div>
+
+    <div class="button-group">
+
+        <button id="startBtn">
+
+            ▶ Start Recognition
+
+        </button>
+
+        <button id="stopBtn">
+
+            ⏹ Stop
+
+        </button>
+
+    </div>
+
+    <div class="student-card">
+
+        <h2 id="studentName">
+
+            Waiting...
+
+        </h2>
+
+        <p>
+
+            Roll Number :
+            <span id="studentRoll">--</span>
+
+        </p>
+
+        <p>
+
+            Confidence :
+            <span id="confidence">--</span>
+
+        </p>
+
+        <p>
+
+            Status :
+            <span id="status">
+
+                Ready
+
+            </span>
+
+        </p>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='recognize.js') }}"></script>
+
+</body>
+
+</html>

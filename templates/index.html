@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Face Attendance System</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Face Attendance System</h1>
+
+<p>Phone Camera Registration</p>
+
+<video
+id="video"
+autoplay
+playsinline
+muted>
+</video>
+
+<br>
+
+<button id="captureBtn">
+Capture Face
+</button>
+
+<canvas
+id="canvas"
+style="display:none;">
+</canvas>
+
+<p id="status"></p>
+
+</div>
+
+<script src="{{ url_for('static', filename='camera.js') }}"></script>
+
+</body>
+</html>

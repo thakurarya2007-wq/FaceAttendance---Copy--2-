@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Profile</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb}
+.container{max-width:1100px;margin:30px auto;padding:20px}
+.card{background:#fff;border-radius:16px;box-shadow:0 4px 15px rgba(0,0,0,.08);padding:25px}
+.header{text-align:center}
+.header img{width:160px;height:160px;border-radius:50%;object-fit:cover;border:5px solid #2563eb}
+.header h1{margin:15px 0 5px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin:25px 0}
+.stat{background:#2563eb;color:#fff;border-radius:12px;padding:20px;text-align:center}
+.stat h2{margin:0;font-size:34px}
+.progress-box{margin:25px 0}
+.progress{height:22px;background:#ddd;border-radius:30px;overflow:hidden}
+.bar{height:100%;width:0;background:#22c55e;transition:1s}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{padding:12px;border-bottom:1px solid #ddd;text-align:center}
+th{background:#2563eb;color:#fff}
+.back{display:inline-block;margin-top:20px;background:#2563eb;color:#fff;padding:12px 20px;text-decoration:none;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="card">
+<div class="header">
+<img id="photo">
+<h1 id="name"></h1>
+<h3>Roll No: <span id="roll"></span></h3>
+</div>
+
+<div class="stats">
+<div class="stat"><p>📸 Images</p><h2 id="images">0</h2></div>
+<div class="stat"><p>✅ Present</p><h2 id="present">0</h2></div>
+<div class="stat"><p>❌ Absent</p><h2 id="absent">0</h2></div>
+<div class="stat"><p>📅 Working Days</p><h2 id="working">0</h2></div>
+</div>
+
+<div class="progress-box">
+<h2>Attendance Percentage</h2>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<h2 id="percent">0%</h2>
+</div>
+
+<h2>Attendance History</h2>
+<table>
+<thead>
+<tr><th>Date</th><th>Time</th><th>Status</th></tr>
+</thead>
+<tbody id="history"></tbody>
+</table>
+
+<div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+<a class="back" id="pdfBtn" target="_blank">📄 Download PDF</a>
+<a class="back" href="/students">← Back to Students</a>
+</div>
+</div>
+</div>
+
+<script>
+const roll=window.location.pathname.split("/").pop();
+
+fetch("/student/"+roll)
+.then(r=>r.json())
+.then(data=>{
+ if(!data.success){alert("Student not found");return;}
+ document.getElementById("photo").src=data.photo;
+ document.getElementById("name").textContent=data.name;
+ document.getElementById("roll").textContent=data.roll;
+ document.getElementById("images").textContent=data.images;
+ document.getElementById("present").textContent=data.present;
+ document.getElementById("absent").textContent=data.absent;
+ document.getElementById("working").textContent=data.working_days;
+ document.getElementById("percent").textContent=data.percentage+"%";
+ document.getElementById("bar").style.width=data.percentage+"%";
+  document.getElementById("pdfBtn").href="/download_pdf/"+data.roll;
+
+ const body=document.getElementById("history");
+ if(data.attendance.length===0){
+   body.innerHTML="<tr><td colspan='3'>No attendance records</td></tr>";
+ }else{
+   data.attendance.forEach(a=>{
+      body.innerHTML+=`<tr><td>${a.date}</td><td>${a.time}</td><td>${a.status}</td></tr>`;
+   });
+ }
+});
+</script>
+</body>
+</html>

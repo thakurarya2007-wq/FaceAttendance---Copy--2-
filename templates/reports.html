@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Reports</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='reports.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>📊 Attendance Reports</h1>
+
+        <button onclick="window.location.href='/'">
+            ← Back to Dashboard
+        </button>
+    </header>
+
+    <div class="summary">
+
+        <div class="card">
+            <h3>Total Students</h3>
+            <h1 id="students">0</h1>
+        </div>
+
+        <div class="card">
+            <h3>Present Today</h3>
+            <h1 id="present">0</h1>
+        </div>
+
+        <div class="card">
+            <h3>Absent Today</h3>
+            <h1 id="absent">0</h1>
+        </div>
+
+        <div class="card">
+            <h3>Attendance %</h3>
+            <h1 id="percentage">0%</h1>
+        </div>
+
+    </div>
+
+    <div class="table-section">
+
+        <h2>Attendance Records</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Roll No</th>
+                    <th>Name</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="reportTable">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='reports.js') }}"></script>
+
+</body>
+</html>
